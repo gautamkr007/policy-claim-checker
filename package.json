@@ -1,0 +1,12 @@
+{
+  "name": "policy-claim-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small deterministic checker for claims made against a policy document.",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test test/checker.test.ts"
+  }
+}
