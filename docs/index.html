@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check AI-generated answers against a reference policy with an explainable deterministic checker.">
+  <title>Policy Claim Checker</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header><div class="shell header"><a class="brand" href="./">Policy Claim Checker</a><a class="source" href="https://github.com/gautamkr007/policy-claim-checker">View source ↗</a></div></header>
+  <main class="shell">
+    <h1>Check an AI answer</h1>
+    <p class="intro">Compare claims with a reference policy. See which statements have direct textual support.</p>
+    <form id="checker">
+      <div class="toolbar"><label for="examples">Load an example</label><select id="examples"><option value="0">Supported answer</option><option value="1">Unsupported answer</option><option value="2" selected>Mixed answer</option><option value="custom">Custom text</option></select></div>
+      <div class="inputs">
+        <div class="field"><label for="reference">Reference policy</label><textarea id="reference" required placeholder="Paste the authoritative policy here…"></textarea></div>
+        <div class="field"><label for="answer">AI answer</label><textarea id="answer" required placeholder="Paste the answer to evaluate…"></textarea></div>
+      </div>
+      <div class="actions"><button type="submit">Check answer</button><button type="button" class="secondary" id="clear">Clear</button><span>Runs locally in your browser. No API calls.</span></div>
+    </form>
+    <section class="results" aria-labelledby="results-title">
+      <div class="result-heading"><h2 id="results-title">Evaluation</h2><span class="status" id="overall">Ready</span></div>
+      <div id="summary" class="summary" aria-live="polite">Check an answer to see its verdicts.</div>
+      <div id="claims" class="claims"></div>
+    </section>
+    <aside class="notes"><h2>How to interpret results</h2><p>Supported means an entire normalized reference sentence matches the claim. Unsupported means direct textual support was not found; it does not necessarily mean the claim is false. Similar sentences are shown for review, not as evidence.</p><p>Valid paraphrases, contextual exceptions, and compound claims can be missed. This is a conservative checker, not a semantic fact-checker.</p></aside>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
